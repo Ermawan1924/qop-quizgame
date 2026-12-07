@@ -1,8 +1,10 @@
 'use client';
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { api } from './hooks';
 
 export default function Join() {
+  const router = useRouter();
   const [pin, setPin] = useState('');
   const [name, setName] = useState('');
   const [err, setErr] = useState('');
@@ -13,7 +15,7 @@ export default function Join() {
     setBusy(true); setErr('');
     try {
       const { id } = await api({ action: 'join', pin, name });
-      location.href = `/play?pin=${pin}&id=${id}`;
+      router.push(`/play?pin=${pin}&id=${id}`);
     } catch (x) { setErr(x.message); setBusy(false); }
   }
 

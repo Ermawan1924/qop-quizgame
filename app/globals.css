@@ -115,3 +115,6 @@ main { position: relative; z-index: 1; }
 @keyframes drain { 0% { transform: scaleX(1); background: var(--c3); } 55% { background: var(--c2); } 100% { transform: scaleX(0); background: var(--c0); } }
 @keyframes tick { 50% { transform: scale(1.1); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.musicbtn { position: fixed; right: 12px; bottom: 12px; z-index: 40; font: inherit; font-weight: 700; font-size: .85rem; padding: 8px 14px; border-radius: 99px; border: 2px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; }
+.musicbtn:hover { background: var(--ink); color: #fff; }
